@@ -6,64 +6,83 @@
 <title>Prototipe MS CLUB</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f3f5f9;color:#1c2333}
-header{background:#14346b;color:#fff;padding:14px 20px}
-header h1{margin:0;font-size:20px}
-header small{opacity:.8}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px;background:#fff;border-bottom:1px solid #dde2ec;position:sticky;top:0;z-index:5}
-nav button{border:0;background:#e8edf7;padding:9px 14px;border-radius:8px;font-size:15px;cursor:pointer}
-nav button.on{background:#14346b;color:#fff}
-main{max-width:1000px;margin:0 auto;padding:18px}
-.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px #0001}
-h2{margin:0 0 10px;font-size:18px}
-label{display:block;font-size:13px;margin:8px 0 3px;color:#4a5370}
-input,select,textarea{width:100%;padding:9px;border:1px solid #c5ccdc;border-radius:8px;font-size:15px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.btn{background:#14346b;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-size:15px;cursor:pointer;margin-top:10px}
-.btn.abu{background:#6b7694}.btn.hijau{background:#1a8a4a}.btn.merah{background:#b3322f}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border-bottom:1px solid #e3e7f0;padding:7px 6px;text-align:left}
-th{background:#f0f3fa}
-.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;color:#fff}
-.SK{background:#b3322f}.K{background:#e27a1f}.C{background:#c9a400}.B{background:#2e8bc0}.SB{background:#1a8a4a}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:760px){.grid2{grid-template-columns:1fr}}
-canvas{width:100%;max-width:420px;display:block;margin:auto}
-.saran li{margin:6px 0}
-.info{background:#fff8dc;border:1px solid #ecd98a;padding:10px;border-radius:8px;font-size:14px}
-.kecil{font-size:13px;color:#5a6483}
-.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
-.flow span{background:#e8edf7;padding:6px 10px;border-radius:8px}
+body{margin:0;font-family:"Times New Roman",Times,serif;background:#fff;color:#111;font-size:16px}
+.app{max-width:1200px;margin:10px auto;border:3px solid #111;min-height:92vh;display:flex;flex-direction:column}
+.top{background:#d9d9d9;border-bottom:2px solid #111;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top b{font-size:24px}
+.top .who{display:flex;gap:8px;align-items:center;font-size:16px}
+.top select{width:auto;padding:5px 8px;font-family:inherit;font-size:15px}
+.body{display:flex;flex:1}
+.side{width:190px;background:#f0f0f0;border-right:2px solid #111;padding:12px 6px;flex-shrink:0}
+.side button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px 14px;font:inherit;font-size:17px;cursor:pointer}
+.side button.on{background:#bdbdbd;font-weight:bold}
+.side button:hover{background:#e2e2e2}
+.side button.on:hover{background:#bdbdbd}
+main{flex:1;padding:20px 26px;min-width:0}
+h2{margin:0 0 16px;font-size:22px}
+h3{margin:0 0 8px;font-size:18px}
+label{display:block;font-size:14px;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:2px solid #111;border-radius:0;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:110px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.btn{background:#bdbdbd;color:#111;border:2px solid #111;border-radius:10px;padding:10px 20px;font:inherit;font-weight:bold;font-size:16px;cursor:pointer;margin-top:12px}
+.btn:hover{background:#aaa}
+.btn.kecil{padding:4px 10px;margin:0;font-size:14px;font-weight:normal}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #111;padding:6px 8px;text-align:center}
+th{background:#d9d9d9}
+td.kiri{text-align:left}
+.scroll{overflow-x:auto}
+.cell input{width:78px;padding:4px;text-align:center;border:1.5px solid #888;background:#fafafa}
+.cell small{display:block;font-size:12px;margin-top:2px}
+.badge{display:inline-block;padding:1px 7px;border-radius:9px;font-size:12px;color:#fff;font-family:system-ui,Arial,sans-serif}
+.SK{background:#b3322f}.K{background:#d9731a}.C{background:#a58a00}.B{background:#2a78a8}.SB{background:#1e7f46}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:20px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}.body{flex-direction:column}.side{width:auto;border-right:0;border-bottom:2px solid #111;display:flex;flex-wrap:wrap}.side button{width:auto}}
+.box{border:2px solid #111;padding:14px 18px;margin-bottom:20px}
+.box.abu{background:#e5e5e5;border-radius:14px;text-align:center;font-weight:bold;font-size:18px}
+canvas{width:100%;max-width:440px;display:block;margin:auto}
+.bar{display:flex;align-items:center;gap:10px;margin:9px 0}
+.bar span:first-child{width:96px}
+.bar .tr{flex:1;border:2px solid #111;height:20px;background:#fff}
+.bar .tr i{display:block;height:100%;background:#8c8c8c}
+.bar b{width:32px;text-align:right}
+ul.s{margin:6px 0 6px 0;padding-left:20px}
+ul.s li{margin:7px 0}
+.it{font-style:italic}
+.err{border:2px solid #b3322f;background:#fde8e8;padding:10px;margin-top:10px;font-family:system-ui,Arial,sans-serif;font-size:14px}
+.draf{border:2px dashed #111;padding:12px;margin-top:12px;white-space:pre-wrap}
+.st{font-family:system-ui,Arial,sans-serif;font-size:12px;padding:2px 8px;border-radius:9px;background:#d9d9d9;border:1px solid #888}
+.k{font-size:13px;color:#444}
 </style>
 </head>
 <body>
-<header>
-  <h1>MS CLUB</h1>
-</header>
-<nav id="nav"></nav>
-<main id="isi"></main>
+<div class="app">
+ <div class="top"><b>MS CLUB</b>
+  <div class="who"><select id="peran" onchange="gantiPeran(this.value)"><option value="pelatih">Pelatih: Budi</option><option value="atlet">Atlet</option></select>
+  <select id="namaAtlet" onchange="pilih=+this.value;render()" style="display:none"></select></div></div>
+ <div class="body"><div class="side" id="side"></div><main id="isi"></main></div>
+</div>
 
 <script>
-// ===== Data dasar =====
+// ============ Data dasar ============
 const KELOMPOK=[['kekuatan','Kekuatan'],['dayatahan','Daya tahan'],['dayaledak','Daya ledak'],['kecepatan','Kecepatan'],['kelincahan','Kelincahan'],['kelenturan','Kelenturan']];
 const KAT=[['SK','Sangat Kurang'],['K','Kurang'],['C','Cukup'],['B','Baik'],['SB','Sangat Baik']];
-// id, nama, satuan, arah, kelompok, batas contoh (dewasa muda)
 const TES=[
-['push_up','Push Up','kali','tinggi',['kekuatan','dayatahan'],[10,20,30,40]],
-['sit_up','Sit Up','kali','tinggi',['kekuatan','dayatahan'],[15,25,35,45]],
+['push_up','Push up','kali','tinggi',['kekuatan','dayatahan'],[10,20,30,40]],
+['sit_up','Sit up','kali','tinggi',['kekuatan','dayatahan'],[15,25,35,45]],
 ['plank','Plank','detik','tinggi',['kekuatan','dayatahan'],[20,40,60,90]],
-['wall_squat','Wall Squat','detik','tinggi',['kekuatan','dayatahan'],[15,30,45,60]],
-['vo2max','Vo2Max (bleep test, level)','level','tinggi',['dayatahan'],[3,5,7,9]],
+['wall_squat','Wall squat','detik','tinggi',['kekuatan','dayatahan'],[15,30,45,60]],
+['vo2max','Bleep test','level','tinggi',['dayatahan'],[3,5,7,9]],
 ['sprint','Sprint 20 m','detik','rendah',['dayaledak','kecepatan'],[3.4,3.7,4.0,4.4]],
-['illinois','Illinois Agility','detik','rendah',['kecepatan','kelincahan'],[16.5,18.5,20.5,23]],
-['sit_reach','Sit & Reach','cm','tinggi',['kelenturan'],[5,10,15,20]],
-['split','Split Test','cm','rendah',['kelenturan'],[5,15,25,35]],
-['td','Tendangan Depan (kiri+kanan)','kali','tinggi',['dayaledak','kecepatan','kelincahan'],[10,20,30,40]],
-['ts','Tendangan Sabit (kiri+kanan)','kali','tinggi',['dayaledak','kecepatan','kelincahan'],[10,20,30,40]],
-['tt','Tendangan T (kiri+kanan)','kali','tinggi',['dayaledak','kecepatan','kelincahan'],[10,20,30,40]],
+['illinois','Illinois','detik','rendah',['kecepatan','kelincahan'],[16.5,18.5,20.5,23]],
+['sit_reach','Sit & reach','cm','tinggi',['kelenturan'],[5,10,15,20]],
+['split','Split','cm','rendah',['kelenturan'],[5,15,25,35]],
+['td','Tend. depan (K+K)','kali','tinggi',['dayaledak','kecepatan','kelincahan'],[10,20,30,40]],
+['ts','Tend. sabit (K+K)','kali','tinggi',['dayaledak','kecepatan','kelincahan'],[10,20,30,40]],
+['tt','Tend. T (K+K)','kali','tinggi',['dayaledak','kecepatan','kelincahan'],[10,20,30,40]],
 ].map(a=>({id:a[0],nama:a[1],sat:a[2],arah:a[3],kel:a[4],base:a[5]}));
-// Kelompok usia contoh (faktor penyesuaian norma)
-const USIA=[{n:'Dini (5-11)',min:5,max:11,f:.5},{n:'Pra remaja (12-14)',min:12,max:14,f:.8},{n:'Remaja (15-17)',min:15,max:17,f:1},{n:'Dewasa (18+)',min:18,max:99,f:1.05}];
+const USIA=[{min:5,max:11,f:.5,dini:true},{min:12,max:14,f:.8},{min:15,max:17,f:1},{min:18,max:99,f:1.05}];
 function norma(t,umur,jk){
   const u=USIA.find(x=>umur>=x.min&&umur<=x.max)||USIA[3];
   return t.base.map(b=>t.arah==='tinggi'?b*u.f*(jk==='P'?.85:1):b*(1+(1-u.f)*.4)*(jk==='P'?1.08:1));
@@ -73,178 +92,261 @@ function poin(t,v,cut){
   if(t.arah==='tinggi'){let p=1;cut.forEach((c,i)=>{if(v>=c)p=i+2});return p}
   return v<=cut[0]?5:v<=cut[1]?4:v<=cut[2]?3:v<=cut[3]?2:1;
 }
-const umurDari=(tgl)=>Math.floor((Date.now()-new Date(tgl))/31557600000);
-function profil(a){
-  const poinTes={},kat={};
-  TES.forEach(t=>{const p=poin(t,a.nilai[t.id],norma(t,umurDari(a.lahir),a.jk));if(p){poinTes[t.id]=p;kat[t.id]=KAT[p-1][0]}});
+const umurDari=tgl=>Math.floor((Date.now()-new Date(tgl))/31557600000);
+const dec=x=>x==null?'-':x.toFixed(1).replace('.',',');
+const dec2=x=>x==null?'-':x.toFixed(2).replace('.',',');
+const huruf=x=>x==null?'-':x>=4.5?'A':x>=3.5?'B':x>=2.5?'C':x>=1.5?'D':'E';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function profil(a,sid){
+  const nl=(a.nilai||{})[sid]||{},poinTes={};
+  TES.forEach(t=>{const p=poin(t,nl[t.id],norma(t,umurDari(a.lahir),a.jk));if(p)poinTes[t.id]=p});
   const kel={};
   KELOMPOK.forEach(([k])=>{const v=TES.filter(t=>t.kel.includes(k)&&poinTes[t.id]).map(t=>poinTes[t.id]);kel[k]=v.length?v.reduce((x,y)=>x+y)/v.length:null});
   const all=Object.values(poinTes);
-  const akhir=all.length?all.reduce((x,y)=>x+y)/all.length:null;
-  return {poinTes,kat,kel,akhir};
+  return {poinTes,kel,akhir:all.length?all.reduce((x,y)=>x+y)/all.length:null,n:all.length};
 }
-const huruf=x=>x==null?'-':x>=4.5?'A':x>=3.5?'B':x>=2.5?'C':x>=1.5?'D':'E';
 
-// ===== Bank latihan & saran otomatis (berbasis aturan, tanpa internet) =====
+// ============ Saran otomatis (berbasis aturan) ============
 const BANK={
-kekuatan:['Push-up 3 set x 8-12 kali','Plank 3 set x 20-40 detik'],
-dayatahan:['Lari berselang: 1 menit lari, 1 menit jalan x 6','Skipping 3 set x 1 menit'],
-dayaledak:['Lompat squat 3 set x 8 kali','Tendangan depan cepat ke target 3 set x 10 kali'],
-kecepatan:['Sprint 10 m x 6 kali','Tendangan sabit cepat 4 set x 10 detik'],
-kelincahan:['Lari zig-zag antar kerucut x 5','Pola langkah pencak silat 4 set x 30 detik'],
-kelenturan:['Peregangan hamstring 3 x tahan 30 detik','Peregangan split bertahap 3 x tahan 20 detik']};
-function saran(p){
-  const urut=KELOMPOK.map(([k,n])=>({k,n,s:p.kel[k]})).filter(x=>x.s!=null).sort((a,b)=>a.s-b.s);
+kekuatan:['push up 3 set x 8-12 kali','plank 3 set x 20-40 detik'],
+dayatahan:['lari berselang 1 menit lari, 1 menit jalan x 6','skipping 3 set x 1 menit'],
+dayaledak:['lompat squat 3 set x 8 kali','tendangan depan cepat ke target 3 set x 10 kali'],
+kecepatan:['sprint 10 m x 6 kali','tendangan sabit cepat 4 set x 10 detik'],
+kelincahan:['lari zig-zag antar kerucut 5 kali','pola langkah pencak silat 4 set x 30 detik'],
+kelenturan:['peregangan hamstring 3 x tahan 30 detik','peregangan split bertahap 3 x tahan 20 detik']};
+const BANK_DINI={
+kekuatan:['permainan merangkak seperti hewan 3 x 20 detik'],dayatahan:['permainan kejar-kejaran 3 x 1 menit'],
+dayaledak:['lompat katak ringan 3 set x 6 kali'],kecepatan:['lari estafet pendek 5 kali'],
+kelincahan:['permainan lari zig-zag antar kerucut 4 kali'],kelenturan:['peregangan ringan sambil bermain 3 x tahan 15 detik']};
+function saran(a,p){
+  const urut=KELOMPOK.map(([k,n])=>({k,n,s:p.kel[k]})).filter(x=>x.s!=null).sort((x,y)=>x.s-y.s);
   if(!urut.length)return {teks:['Belum ada data tes.'],latihan:[]};
-  const teks=[],latihan=[];
-  const low=urut[0],high=urut[urut.length-1];
-  teks.push(`Prioritas latihan: ${low.n.toLowerCase()} (nilai ${low.s.toFixed(1)}).`);
-  urut.filter(x=>x.s<2.5).forEach(x=>{if(x!==low)teks.push(`${x.n} juga masih rendah (${x.s.toFixed(1)}).`)});
-  teks.push(`Kekuatan utama: ${high.n.toLowerCase()} (${high.s.toFixed(1)}), pertahankan.`);
+  const dini=umurDari(a.lahir)<=11,bank=dini?BANK_DINI:BANK;
+  const low=urut[0],high=urut[urut.length-1],teks=[],latihan=[];
+  teks.push(`Prioritas latihan: ${low.n.toLowerCase()} (${dec(low.s)}).`);
+  urut.filter(x=>x!==low&&x.s<2.5).forEach(x=>teks.push(`${x.n} juga masih rendah (${dec(x.s)}).`));
+  teks.push(`Kekuatan utama: ${high.n.toLowerCase()} (${dec(high.s)}), pertahankan.`);
   if(high.s-low.s>=1.5)teks.push('Kemampuan belum seimbang: selisih tertinggi dan terendah besar.');
-  BANK[low.k].forEach(x=>latihan.push(low.n+': '+x));
-  if(urut[1])BANK[urut[1].k].slice(0,1).forEach(x=>latihan.push(urut[1].n+': '+x));
+  bank[low.k].forEach(x=>latihan.push(`${low.n}: ${x}`));
+  if(urut[1])bank[urut[1].k].slice(0,1).forEach(x=>latihan.push(`${urut[1].n}: ${x}`));
+  if(dini)teks.push('Usia dini: latihan berbentuk permainan, tanpa beban tambahan.');
+  teks.push('Hentikan latihan bila nyeri atau pusing, lalu hubungi pelatih.');
   return {teks,latihan};
 }
 
-// ===== Penyimpanan =====
-const KUNCI='msclub_proto_v1';
+// ============ Penyimpanan ============
+const KS='msclub_proto_v2';
 function demo(){
-  const n=(o)=>o;
-  return [
-  {id:1,nama:'Andi Pratama',jk:'L',lahir:'2010-03-12',nilai:{push_up:28,sit_up:30,plank:55,wall_squat:40,vo2max:6.2,sprint:3.5,illinois:19,sit_reach:12,split:20,td:34,ts:30,tt:28}},
-  {id:2,nama:'Bela Safitri',jk:'P',lahir:'2011-07-21',nilai:{push_up:14,sit_up:22,plank:35,wall_squat:30,vo2max:4.5,sprint:3.9,illinois:21,sit_reach:16,split:12,td:30,ts:28,tt:24}},
-  {id:3,nama:'Candra Wijaya',jk:'L',lahir:'2008-11-02',nilai:{push_up:35,sit_up:40,plank:80,wall_squat:55,vo2max:8.1,sprint:3.2,illinois:17.5,sit_reach:8,split:30,td:42,ts:38,tt:36}},
-  {id:4,nama:'Dewi Lestari',jk:'P',lahir:'2012-01-30',nilai:{push_up:10,sit_up:18,plank:25,wall_squat:22,vo2max:3.8,sprint:4.1,illinois:22,sit_reach:20,split:8,td:22,ts:20,tt:18}},
-  {id:5,nama:'Eko Saputra',jk:'L',lahir:'2009-05-18',nilai:{push_up:22,sit_up:26,plank:45,wall_squat:35,vo2max:5.4,sprint:3.7,illinois:19.5,sit_reach:10,split:22,td:32,ts:27,tt:25}},
-  {id:6,nama:'Fitri Handayani',jk:'P',lahir:'2010-09-09',nilai:{push_up:18,sit_up:28,plank:50,wall_squat:38,vo2max:5.9,sprint:3.8,illinois:20,sit_reach:18,split:10,td:33,ts:31,tt:29}}];
+  const A=(id,nama,jk,lahir,ranting,n)=>({id,nama,jk,lahir,ranting,nilai:{s1:n},catatan:'',gem:{}});
+  return {rantings:['SMPN 1 Sukodono','SDN Pagerngumbuk'],
+   sesi:[{id:'s1',nama:'Tes Januari 2027',tgl:'2027-01-03',ranting:'SMPN 1 Sukodono'}],
+   atlet:[
+   A(1,'Andi Pratama','L','2010-03-12','SMPN 1 Sukodono',{push_up:28,sit_up:30,plank:55,wall_squat:40,vo2max:6.2,sprint:3.5,illinois:19,sit_reach:12,split:20,td:34,ts:30,tt:28}),
+   A(2,'Bela Safitri','P','2011-07-21','SMPN 1 Sukodono',{push_up:14,sit_up:22,plank:35,wall_squat:30,vo2max:4.5,sprint:3.9,illinois:21,sit_reach:16,split:12,td:30,ts:28,tt:24}),
+   A(3,'Candra Wijaya','L','2008-11-02','SMPN 1 Sukodono',{push_up:35,sit_up:40,plank:80,wall_squat:55,vo2max:8.1,sprint:3.2,illinois:17.5,sit_reach:8,split:30,td:42,ts:38,tt:36}),
+   A(4,'Dewi Lestari','P','2012-01-30','SMPN 1 Sukodono',{push_up:10,sit_up:18,plank:25,wall_squat:22,vo2max:3.8,sprint:4.1,illinois:22,sit_reach:20,split:8,td:22,ts:20,tt:18}),
+   A(5,'Eko Saputra','L','2009-05-18','SMPN 1 Sukodono',{push_up:22,sit_up:26,plank:45,wall_squat:35,vo2max:5.4,sprint:3.7,illinois:19.5,sit_reach:10,split:22,td:32,ts:27,tt:25}),
+   A(6,'Fitri Handayani','P','2010-09-09','SDN Pagerngumbuk',{push_up:18,sit_up:28,plank:50,wall_squat:38,vo2max:5.9,sprint:3.8,illinois:20,sit_reach:18,split:10,td:33,ts:31,tt:29})],
+   gemK:{}};
 }
-let DATA;
-try{DATA=JSON.parse(localStorage.getItem(KUNCI))}catch(e){}
-if(!Array.isArray(DATA)||!DATA.length)DATA=demo();
-const simpan=()=>{try{localStorage.setItem(KUNCI,JSON.stringify(DATA))}catch(e){}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D;try{D=JSON.parse(localStorage.getItem(KS))}catch(e){}
+if(!D||!Array.isArray(D.atlet)||!D.atlet.length)D=demo();
+const simpan=()=>{try{localStorage.setItem(KS,JSON.stringify(D))}catch(e){}};
 
-// ===== Gambar radar (canvas, tanpa pustaka luar) =====
-function radar(cv,seri){
-  const dpr=window.devicePixelRatio||1,W=420,H=380;
+// ============ Radar ============
+function radar(cv,v,warna){
+  const dpr=window.devicePixelRatio||1,W=440,H=400;
   cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
-  const cx=W/2,cy=H/2+5,R=125,n=KELOMPOK.length;
-  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/5,cy+Math.sin(a)*R*v/5]};
-  c.font='13px system-ui';c.textAlign='center';c.strokeStyle='#cfd6e6';
+  const cx=W/2,cy=H/2+6,R=135,n=6;
+  const pt=(i,val)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*val/5,cy+Math.sin(a)*R*val/5]};
+  c.font='15px "Times New Roman",serif';c.textAlign='center';c.strokeStyle='#9a9a9a';
   for(let l=1;l<=5;l++){c.beginPath();for(let i=0;i<n;i++){const[x,y]=pt(i,l);i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();c.stroke()}
-  KELOMPOK.forEach(([k,nm],i)=>{const[x,y]=pt(i,5),[lx,ly]=pt(i,5.9);c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);c.stroke();c.fillStyle='#1c2333';c.fillText(nm,lx,ly+4)});
-  c.fillStyle='#8a93ab';c.font='10px system-ui';for(let l=1;l<=5;l++)c.fillText(l,cx+8,cy-R*l/5+3);
-  seri.forEach(s=>{
-    c.beginPath();KELOMPOK.forEach(([k],i)=>{const[x,y]=pt(i,s.v[k]||0);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();
-    c.fillStyle=s.warna+'44';c.fill();c.strokeStyle=s.warna;c.lineWidth=2;c.stroke();c.lineWidth=1;
-    KELOMPOK.forEach(([k],i)=>{const[x,y]=pt(i,s.v[k]||0);c.beginPath();c.arc(x,y,3.5,0,7);c.fillStyle=s.warna;c.fill()});
-  });
+  KELOMPOK.forEach(([k,nm],i)=>{const[x,y]=pt(i,5),[lx,ly]=pt(i,5.95);c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);c.stroke();c.fillStyle='#111';c.fillText(nm,lx,ly+5)});
+  c.beginPath();KELOMPOK.forEach(([k],i)=>{const[x,y]=pt(i,v[k]||0);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();
+  c.fillStyle='rgba(120,120,120,.45)';c.fill();c.strokeStyle='#333';c.lineWidth=2;c.stroke();
 }
 
-// ===== Halaman =====
-const MENU=[['alur','Alur Sistem'],['atlet','Data Atlet'],['tes','Input Tes'],['hasil','Hasil dan Radar'],['kontingen','Kontingen']];
-let hal='alur',pilih=null;
-function nav(){
-  document.getElementById('nav').innerHTML=MENU.map(([k,n])=>`<button class="${hal===k?'on':''}" onclick="ke('${k}')">${n}</button>`).join('');
+// ============ Navigasi ============
+let peran='pelatih',hal='atlet',pilih=D.atlet[0].id,sid=D.sesi[0]?D.sesi[0].id:null,ranting=D.rantings[0];
+const MENU={pelatih:[['atlet','Atlet'],['sesi','Sesi tes'],['tes','Input tes'],['hasil','Hasil tes'],['kontingen','Kontingen'],['catatan','Catatan']],
+ atlet:[['ringkasan','Ringkasan'],['hasil','Hasil dan radar'],['catatan','Catatan pelatih'],['biodata','Biodata']]};
+let KUNCI_AI='',MODEL_AI='gemini-3.5-flash-lite';
+function gantiPeran(p){peran=p;hal=MENU[p][0][0];render()}
+const aA=()=>D.atlet.find(a=>a.id===pilih)||D.atlet[0];
+function render(){
+  document.getElementById('peran').value=peran;
+  const sel=document.getElementById('namaAtlet');
+  sel.style.display=peran==='atlet'?'':'none';
+  sel.innerHTML=D.atlet.map(a=>`<option value="${a.id}" ${a.id===pilih?'selected':''}>${esc(a.nama)}</option>`).join('');
+  document.getElementById('side').innerHTML=MENU[peran].map(([k,n])=>`<button class="${hal===k?'on':''}" onclick="hal='${k}';render()">${n}</button>`).join('');
+  const f=PAGE[peran+'_'+hal];
+  document.getElementById('isi').innerHTML=f?f():'';
+  if(AFTER[peran+'_'+hal])AFTER[peran+'_'+hal]();
 }
-function ke(h){hal=h;render()}
-function render(){nav();const el=document.getElementById('isi');el.innerHTML=({alur,atlet,tes,hasil,kontingen})[hal]();if(after[hal])after[hal]()}
-const after={};
+const PAGE={},AFTER={};
+const pilihAtlet=()=>`<label>Pilih atlet</label><select onchange="pilih=+this.value;render()">${D.atlet.map(a=>`<option value="${a.id}" ${a.id===pilih?'selected':''}>${esc(a.nama)}</option>`).join('')}</select>`;
+const pilihSesi=()=>`<label>Sesi tes</label><select onchange="sid=this.value;render()">${D.sesi.map(s=>`<option value="${s.id}" ${s.id===sid?'selected':''}>${esc(s.nama)}</option>`).join('')}</select>`;
 
-function alur(){return `
-<div class="card"><h2>Gambaran sistem</h2>
-<div class="flow"><span>1. Pelatih catat data atlet</span>→<span>2. Input hasil 12 tes</span>→<span>3. Sistem hitung kategori dengan norma</span>→<span>4. Radar 6 komponen biomotorik</span>→<span>5. Saran latihan otomatis</span></div>
-<p class="kecil">Kategori nilai: SK (Sangat Kurang), K (Kurang), C (Cukup), B (Baik), SB (Sangat Baik). Nilai tiap komponen biomotorik adalah rata-rata poin tes yang mewakilinya.</p></div>
-<div class="card"><h2>Fitur utama pada prototipe ini</h2><ul>
-<li><b>Data atlet</b>: tambah dan hapus atlet (nama, jenis kelamin, tanggal lahir).</li>
-<li><b>Input tes</b>: 12 tes biomotorik. Sistem langsung menampilkan kategori tiap hasil.</li>
-<li><b>Hasil dan radar</b>: radar 6 komponen per atlet, nilai akhir, dan <b>saran latihan otomatis</b>.</li>
-<li><b>Kontingen</b>: radar rata-rata seluruh atlet, untuk melihat kelemahan tim.</li>
-<li><b>Rekomendasi AI (Gemini)</b>: kunci API diisi manual di halaman hasil. Tanpa kunci atau tanpa internet, tampil pesan error.</li></ul></div>
-<div class="card info">Catatan: angka norma di prototipe hanya <b>contoh</b>. Pada sistem akhir, norma diganti dengan norma resmi dari rujukan penelitian. Data demo tersimpan di perangkat ini saja.</div>
-<div class="card"><h2>Peran pengguna pada sistem lengkap</h2><p>Admin (kelola pengguna dan norma), Operator (konten web), Pelatih/Aspel (data dan tes atlet), Atlet (lihat hasil sendiri). Prototipe ini menampilkan sudut pandang pelatih.</p>
-<button class="btn merah" onclick="if(confirm('Kembalikan ke data contoh?')){DATA=demo();simpan();pilih=null;render()}">Reset data contoh</button></div>`}
-
-function atlet(){return `
-<div class="card"><h2>Tambah atlet</h2>
-<div class="row"><div><label>Nama</label><input id="n"></div>
+// ============ Pelatih: Atlet ============
+PAGE.pelatih_atlet=()=>`<h2>Data Atlet</h2>
+<div class="box"><h3>Tambah atlet</h3><div class="row">
+<div><label>Nama</label><input id="n"></div>
 <div><label>Jenis kelamin</label><select id="jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
-<div><label>Tanggal lahir</label><input id="tl" type="date" value="2010-01-01"></div></div>
+<div><label>Tanggal lahir</label><input id="tl" type="date" value="2010-01-01"></div>
+<div><label>Ranting</label><select id="rt">${D.rantings.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div></div>
 <button class="btn" onclick="tambah()">Simpan atlet</button></div>
-<div class="card"><h2>Daftar atlet (${DATA.length})</h2><table><tr><th>Nama</th><th>JK</th><th>Umur</th><th>Tes terisi</th><th></th></tr>
-${DATA.map(a=>`<tr><td>${esc(a.nama)}</td><td>${a.jk}</td><td>${umurDari(a.lahir)} th</td><td>${Object.keys(a.nilai).length}/12</td><td><button class="btn merah" style="margin:0;padding:5px 10px" onclick="hapus(${a.id})">Hapus</button></td></tr>`).join('')}</table></div>`}
+<div class="scroll"><table><tr><th>Nama</th><th>JK</th><th>Umur</th><th>Ranting</th><th>Tes terisi</th><th></th></tr>
+${D.atlet.map(a=>{const p=sid?profil(a,sid).n:0;return `<tr><td class="kiri">${esc(a.nama)}</td><td>${a.jk}</td><td>${umurDari(a.lahir)} th</td><td>${esc(a.ranting)}</td><td>${p}/12</td><td><button class="btn kecil" onclick="hapus(${a.id})">Hapus</button></td></tr>`}).join('')}</table></div>
+<p class="k">Data contoh tersimpan di perangkat ini saja. <button class="btn kecil" onclick="if(confirm('Kembalikan ke data contoh?')){D=demo();simpan();pilih=D.atlet[0].id;sid='s1';ranting=D.rantings[0];render()}">Reset data contoh</button></p>`;
 function tambah(){
   const nama=document.getElementById('n').value.trim();if(!nama){alert('Isi nama atlet.');return}
-  DATA.push({id:Date.now(),nama,jk:document.getElementById('jk').value,lahir:document.getElementById('tl').value,nilai:{}});
+  D.atlet.push({id:Date.now(),nama,jk:document.getElementById('jk').value,lahir:document.getElementById('tl').value,ranting:document.getElementById('rt').value,nilai:{},catatan:'',gem:{}});
   simpan();render();
 }
-function hapus(id){if(confirm('Hapus atlet ini?')){DATA=DATA.filter(a=>a.id!==id);if(pilih===id)pilih=null;simpan();render()}}
+function hapus(id){if(confirm('Hapus atlet ini?')&&D.atlet.length>1){D.atlet=D.atlet.filter(a=>a.id!==id);if(pilih===id)pilih=D.atlet[0].id;simpan();render()}}
 
-function pilihAtlet(){if(!DATA.find(a=>a.id===pilih))pilih=DATA[0]?DATA[0].id:null;return DATA.find(a=>a.id===pilih)}
-const selAtlet=()=>`<label>Pilih atlet</label><select onchange="pilih=+this.value;render()">${DATA.map(a=>`<option value="${a.id}" ${a.id===pilih?'selected':''}>${esc(a.nama)}</option>`).join('')}</select>`;
-
-function tes(){
-  const a=pilihAtlet();if(!a)return '<div class="card">Belum ada atlet.</div>';
-  return `<div class="card"><h2>Input hasil tes</h2>${selAtlet()}
-  <p class="kecil">Umur ${umurDari(a.lahir)} tahun, ${a.jk==='L'?'laki-laki':'perempuan'}. Isi hasil, kategori muncul otomatis.</p>
-  <table><tr><th>Tes</th><th>Hasil</th><th>Satuan</th><th>Kategori</th></tr>
-  ${TES.map(t=>`<tr><td>${t.nama}</td><td style="width:110px"><input type="number" step="any" value="${a.nilai[t.id]??''}" oninput="isi('${t.id}',this.value)"></td><td>${t.sat}</td><td id="k_${t.id}">${badge(a,t)}</td></tr>`).join('')}</table></div>`}
-function badge(a,t){const p=poin(t,a.nilai[t.id],norma(t,umurDari(a.lahir),a.jk));return p?`<span class="badge ${KAT[p-1][0]}">${KAT[p-1][0]} · ${KAT[p-1][1]}</span>`:'-'}
-function isi(id,v){const a=pilihAtlet();if(v==='')delete a.nilai[id];else a.nilai[id]=+v;simpan();const t=TES.find(x=>x.id===id);document.getElementById('k_'+id).innerHTML=badge(a,t)}
-
-function hasil(){
-  const a=pilihAtlet();if(!a)return '<div class="card">Belum ada atlet.</div>';
-  const p=profil(a),s=saran(p);
-  return `<div class="card"><h2>Hasil dan radar biomotorik</h2>${selAtlet()}</div>
-  <div class="grid2"><div class="card"><canvas id="cv"></canvas>
-   <p style="text-align:center;margin:8px 0 0">Nilai akhir: <b>${p.akhir?p.akhir.toFixed(2):'-'}</b> · Predikat <b>${huruf(p.akhir)}</b></p></div>
-  <div class="card"><h2>Nilai tiap komponen</h2><table>${KELOMPOK.map(([k,n])=>`<tr><td>${n}</td><td><b>${p.kel[k]!=null?p.kel[k].toFixed(1):'-'}</b></td></tr>`).join('')}</table></div></div>
-  <div class="card"><h2>Saran otomatis (berbasis aturan)</h2><ul class="saran">${s.teks.map(t=>`<li>${t}</li>`).join('')}</ul>
-   <b>Latihan yang disarankan</b><ul class="saran">${s.latihan.map(t=>`<li>${t}</li>`).join('')}</ul>
-   <p class="kecil">Lakukan pemanasan 10 menit. Hentikan latihan jika nyeri atau pusing. Saran ini bukan nasihat medis.</p>
-   <h2 style="margin-top:14px">Rekomendasi AI (Gemini)</h2>
-   <div class="row"><div><label>Kunci API Gemini (diisi manual)</label><input id="kunci" type="password" autocomplete="off" placeholder="Tempel kunci di sini" value="${esc(KUNCI_AI)}" oninput="KUNCI_AI=this.value"></div>
-   <div><label>Model</label><input id="model" value="${esc(MODEL_AI)}" oninput="MODEL_AI=this.value"></div></div>
-   <p class="kecil">Kunci hanya ada di halaman ini dan hilang saat halaman ditutup. Yang dikirim ke Gemini hanya umur, jenis kelamin, dan nilai (tanpa nama). Perlu internet.</p>
-   <button class="btn hijau" onclick="ai()">Minta rekomendasi AI</button>
-   <div id="aiOut"></div></div>`}
-after.hasil=()=>{const a=pilihAtlet();if(!a)return;radar(document.getElementById('cv'),[{v:profil(a).kel,warna:'#14346b'}])};
-let KUNCI_AI='',MODEL_AI='gemini-3.5-flash-lite';
-async function ai(){
-  const a=pilihAtlet(),p=profil(a),el=document.getElementById('aiOut');
-  const galat=m=>{el.innerHTML='<div class="info" style="margin-top:10px;background:#fde8e8;border-color:#e3a1a1">'+esc(m)+'</div>'};
-  if(!KUNCI_AI.trim())return galat('Error: kunci API Gemini belum diisi. Isi kunci pada kolom di atas.');
-  const data=KELOMPOK.map(([k,n])=>n+': '+(p.kel[k]!=null?p.kel[k].toFixed(1):'belum ada')).join('; ');
-  const prompt=`Kamu pelatih pencak silat. Atlet ${umurDari(a.lahir)} tahun, ${a.jk==='L'?'laki-laki':'perempuan'}. Nilai biomotorik skala 1-5: ${data}. Nilai akhir ${p.akhir?p.akhir.toFixed(2):'-'}. Tulis dalam bahasa Indonesia sederhana: ringkasan kondisi (2 kalimat), lalu program latihan 4 minggu yang aman (maksimal 6 butir). Akhiri dengan catatan keselamatan singkat. Jangan beri nasihat medis.`;
-  el.innerHTML='<p class="kecil">Menghubungi Gemini...</p>';
-  let res;
-  try{res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(MODEL_AI.trim())+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':KUNCI_AI.trim()},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.4,maxOutputTokens:1200}})})}
-  catch(e){return galat('Error: tidak dapat menghubungi Gemini. Periksa koneksi internet.')}
-  if(!res.ok){let r='';try{r=((await res.json()).error||{}).message||''}catch(e){}
-    const peta={400:'Kunci API tidak valid',403:'Kunci ditolak',404:'Nama model tidak ditemukan',429:'Batas pemakaian tercapai, coba lagi nanti'};
-    return galat('Error '+res.status+': '+(peta[res.status]||'permintaan gagal')+'. '+r.slice(0,140))}
-  let j;try{j=await res.json()}catch(e){return galat('Error: jawaban Gemini tidak terbaca.')}
-  const t=(((j.candidates||[])[0]||{}).content||{}).parts;
-  const teks=t?t.map(x=>x.text||'').join('').trim():'';
-  if(!teks)return galat('Error: Gemini tidak memberi jawaban.');
-  el.innerHTML='<div class="info" style="margin-top:10px;white-space:pre-wrap"><b>Hasil Gemini</b>\n'+esc(teks)+'</div>';
+// ============ Pelatih: Sesi tes ============
+PAGE.pelatih_sesi=()=>`<h2>Sesi Tes</h2>
+<div class="box"><h3>Buat sesi tes</h3><div class="row">
+<div><label>Nama sesi</label><input id="sn" placeholder="mis. Tes April 2027"></div>
+<div><label>Tanggal</label><input id="st" type="date"></div>
+<div><label>Ranting</label><select id="sr">${D.rantings.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div></div>
+<button class="btn" onclick="buatSesi()">Simpan sesi</button></div>
+<div class="scroll"><table><tr><th>Sesi tes</th><th>Tanggal</th><th>Ranting</th></tr>
+${D.sesi.map(s=>`<tr><td class="kiri">${esc(s.nama)}</td><td>${esc(s.tgl)}</td><td>${esc(s.ranting)}</td></tr>`).join('')}</table></div>`;
+function buatSesi(){
+  const nama=document.getElementById('sn').value.trim(),tgl=document.getElementById('st').value;
+  if(!nama||!tgl){alert('Isi nama dan tanggal sesi.');return}
+  const id='s'+Date.now();D.sesi.push({id,nama,tgl,ranting:document.getElementById('sr').value});sid=id;simpan();render();
 }
 
-function kontingen(){
-  const ok=DATA.filter(a=>Object.keys(a.nilai).length);
-  if(!ok.length)return '<div class="card">Belum ada data tes.</div>';
-  const ps=ok.map(profil),rata={};
+// ============ Pelatih: Input tes ============
+PAGE.pelatih_tes=()=>{
+  if(!D.sesi.length)return '<h2>Input Hasil Tes</h2><p>Buat sesi tes lebih dulu.</p>';
+  const s=D.sesi.find(x=>x.id===sid)||D.sesi[0];sid=s.id;
+  const daftar=D.atlet.filter(a=>a.ranting===ranting);
+  return `<h2>Input Hasil Tes</h2>
+  <div class="row"><div><label>Ranting</label><select onchange="ranting=this.value;render()">${D.rantings.map(r=>`<option ${r===ranting?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
+  <div>${pilihSesi()}</div><div><label>Tanggal</label><input value="${esc(s.tgl)}" readonly></div></div>
+  <div class="scroll" style="margin-top:18px"><table><tr><th>Atlet</th>${TES.map(t=>`<th>${t.nama}<br><small>${t.sat}</small></th>`).join('')}<th>Nilai akhir</th></tr>
+  ${daftar.map(a=>{const p=profil(a,sid);return `<tr><td class="kiri">${esc(a.nama)}<br><small>${a.jk}, ${umurDari(a.lahir)} th</small></td>${TES.map(t=>{const v=((a.nilai||{})[sid]||{})[t.id];return `<td class="cell"><input type="number" step="any" value="${v??''}" oninput="isi(${a.id},'${t.id}',this.value)"><small id="k_${a.id}_${t.id}">${bdg(a,t,v)}</small></td>`}).join('')}<td id="na_${a.id}"><b>${huruf(p.akhir)}</b></td></tr>`}).join('')||'<tr><td colspan="14">Belum ada atlet di ranting ini.</td></tr>'}</table></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p class="it">Kategori dan poin muncul otomatis begitu angka diisi.</p><button class="btn" onclick="simpan();msg(this,'Hasil tes tersimpan.')">Simpan hasil tes</button></div>`;
+};
+function bdg(a,t,v){const p=poin(t,v,norma(t,umurDari(a.lahir),a.jk));return p?`<span class="badge ${KAT[p-1][0]}">${KAT[p-1][0]}</span>`:'&nbsp;'}
+function isi(id,tid,v){
+  const a=D.atlet.find(x=>x.id===id);a.nilai=a.nilai||{};a.nilai[sid]=a.nilai[sid]||{};
+  if(v==='')delete a.nilai[sid][tid];else a.nilai[sid][tid]=+v;
+  simpan();document.getElementById(`k_${id}_${tid}`).innerHTML=bdg(a,TES.find(t=>t.id===tid),v===''?null:v);
+  document.getElementById('na_'+id).innerHTML='<b>'+huruf(profil(a,sid).akhir)+'</b>';
+}
+function msg(el,t){const o=el.textContent;el.textContent=t;setTimeout(()=>el.textContent=o,1600)}
+
+// ============ Hasil (dipakai pelatih dan atlet) ============
+function blokHasil(a,adaGemini){
+  const p=profil(a,sid),s=saran(a,p),g=(a.gem||{})[sid];
+  return `<div class="grid2"><div class="box" style="margin:0"><canvas id="cv"></canvas><p style="text-align:center;margin:6px 0 0">Radar enam kelompok kemampuan (skala 1 sampai 5)</p></div>
+  <div><h3>Nilai tiap kelompok</h3>${KELOMPOK.map(([k,n])=>`<div class="bar"><span>${n}</span><div class="tr"><i style="width:${(p.kel[k]||0)*20}%"></i></div><b>${dec(p.kel[k])}</b></div>`).join('')}
+  <div class="box abu" style="margin-top:18px">Nilai akhir: ${dec2(p.akhir)}<br>Predikat: ${huruf(p.akhir)}</div></div></div>
+  <div class="box"><h3>Saran Otomatis (berbasis aturan)</h3><ul class="s">${s.teks.map(t=>`<li>${t}</li>`).join('')}</ul>
+  ${s.latihan.length?`<b>Latihan yang disarankan</b><ul class="s">${s.latihan.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+  ${adaGemini?'':(g&&g.status==='disetujui'?`<div class="draf"><b>Saran tambahan Gemini</b> (disetujui pelatih)\n${esc(g.teks)}</div>`:`<p class="it">Saran tambahan Gemini: tampil di sini setelah draf disetujui pelatih.</p>`)}</div>`;
+}
+PAGE.pelatih_hasil=()=>{
+  const a=aA();
+  return `<h2>Hasil Tes dan Radar Biomotorik</h2><div class="row"><div>${pilihAtlet()}</div><div>${pilihSesi()}</div></div><div style="height:16px"></div>
+  ${blokHasil(a,true)}${kotakGemini(a)}`;
+};
+AFTER.pelatih_hasil=()=>{const a=aA();radar(document.getElementById('cv'),profil(a,sid).kel)};
+function kotakGemini(a){
+  const g=(a.gem||{})[sid];
+  return `<div class="box"><h3>Saran Gemini (tambahan, perlu tinjauan pelatih)</h3>
+  <div class="row"><div><label>Kunci API Gemini (diisi manual)</label><input id="kunci" type="password" autocomplete="off" placeholder="Tempel kunci di sini" value="${esc(KUNCI_AI)}" oninput="KUNCI_AI=this.value"></div>
+  <div><label>Model</label><input value="${esc(MODEL_AI)}" oninput="MODEL_AI=this.value"></div></div>
+  <p class="k">Kunci hanya ada di halaman ini dan hilang saat halaman ditutup. Yang dikirim ke Gemini hanya umur, jenis kelamin, dan nilai (tanpa nama). Perlu internet. Saran Otomatis tetap tampil bila Gemini gagal.</p>
+  <button class="btn" onclick="tanyaGemini(${a.id})">Saran Gemini</button><div id="gOut">${g?drafHtml(a.id,g):''}</div></div>`;
+}
+function drafHtml(id,g){
+  const st=g.status==='disetujui'?'disetujui':g.status==='ditolak'?'ditolak':'menunggu tinjauan';
+  return `<div class="draf"><b>Draf Gemini</b> <span class="st">${st}</span> <span class="k">model ${esc(g.model)}, ${esc(g.waktu)}</span>\n${esc(g.teks)}</div>
+  ${g.status==='menunggu'?`<button class="btn kecil" style="margin-top:8px" onclick="tinjau(${id},'disetujui')">Setujui</button> <button class="btn kecil" onclick="tinjau(${id},'ditolak')">Tolak</button>`:''}`;
+}
+function tinjau(id,st){const a=D.atlet.find(x=>x.id===id);a.gem[sid].status=st;simpan();render()}
+function galat(el,m){el.innerHTML='<div class="err">'+esc(m)+'</div>'}
+async function panggil(prompt,el){
+  if(!KUNCI_AI.trim()){galat(el,'Error: kunci API Gemini belum diisi. Isi kunci pada kolom di atas.');return null}
+  el.innerHTML='<p class="k">Menghubungi Gemini...</p>';
+  let res;
+  try{res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(MODEL_AI.trim())+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':KUNCI_AI.trim()},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.4,maxOutputTokens:1200}})})}
+  catch(e){galat(el,'Error: tidak dapat menghubungi Gemini. Periksa koneksi internet. Saran Otomatis tetap tampil.');return null}
+  if(!res.ok){let r='';try{r=((await res.json()).error||{}).message||''}catch(e){}
+    const peta={400:'Kunci API tidak valid',403:'Kunci ditolak',404:'Nama model tidak ditemukan',429:'Batas pemakaian tercapai, coba lagi nanti'};
+    galat(el,'Error '+res.status+': '+(peta[res.status]||'permintaan gagal')+'. '+r.slice(0,140));return null}
+  let j;try{j=await res.json()}catch(e){galat(el,'Error: jawaban Gemini tidak terbaca.');return null}
+  const t=(((j.candidates||[])[0]||{}).content||{}).parts,teks=t?t.map(x=>x.text||'').join('').trim():'';
+  if(!teks){galat(el,'Error: Gemini tidak memberi jawaban.');return null}
+  return teks;
+}
+async function tanyaGemini(id){
+  const a=D.atlet.find(x=>x.id===id),p=profil(a,sid),el=document.getElementById('gOut');
+  const data=KELOMPOK.map(([k,n])=>n+': '+(p.kel[k]!=null?dec(p.kel[k]):'belum ada')).join('; ');
+  const prompt=`Kamu pelatih pencak silat. Atlet ${umurDari(a.lahir)} tahun, ${a.jk==='L'?'laki-laki':'perempuan'}. Nilai biomotorik skala 1-5: ${data}. Nilai akhir ${p.akhir?dec2(p.akhir):'-'}. Tulis dalam bahasa Indonesia sederhana: ringkasan kondisi (2 kalimat), lalu program latihan 4 minggu yang aman (maksimal 6 butir). Akhiri dengan catatan keselamatan singkat. Jangan beri nasihat medis.`;
+  const t=await panggil(prompt,el);if(!t)return;
+  a.gem=a.gem||{};a.gem[sid]={teks:t,status:'menunggu',model:MODEL_AI.trim(),waktu:new Date().toLocaleString('id-ID')};
+  simpan();el.innerHTML=drafHtml(id,a.gem[sid]);
+}
+
+// ============ Pelatih: Kontingen ============
+function dataKont(){
+  const dn=D.atlet.filter(a=>a.ranting===ranting&&profil(a,sid).n>0);
+  const ps=dn.map(a=>profil(a,sid)),rata={};
   KELOMPOK.forEach(([k])=>{const v=ps.map(p=>p.kel[k]).filter(x=>x!=null);rata[k]=v.length?v.reduce((x,y)=>x+y)/v.length:null});
-  const urut=KELOMPOK.map(([k,n])=>({n,s:rata[k]})).filter(x=>x.s!=null).sort((a,b)=>a.s-b.s);
-  const tbl=ok.map((a,i)=>({a,p:ps[i]})).sort((x,y)=>(y.p.akhir||0)-(x.p.akhir||0));
-  return `<div class="grid2"><div class="card"><h2>Radar rata-rata kontingen</h2><canvas id="cv"></canvas></div>
-  <div class="card"><h2>Ringkasan tim</h2><p>Jumlah atlet dinilai: <b>${ok.length}</b></p>
-  <p>Paling lemah: <b>${urut[0].n}</b> (${urut[0].s.toFixed(1)}). Paling kuat: <b>${urut[urut.length-1].n}</b> (${urut[urut.length-1].s.toFixed(1)}).</p>
-  <p class="kecil">Saran: tambah porsi latihan ${urut[0].n.toLowerCase()} pada latihan bersama.</p></div></div>
-  <div class="card"><h2>Peringkat nilai akhir</h2><table><tr><th>#</th><th>Nama</th><th>Nilai</th><th>Predikat</th></tr>
-  ${tbl.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.a.nama)}</td><td>${r.p.akhir.toFixed(2)}</td><td>${huruf(r.p.akhir)}</td></tr>`).join('')}</table></div>`}
-after.kontingen=()=>{const ok=DATA.filter(a=>Object.keys(a.nilai).length);if(!ok.length)return;const ps=ok.map(profil),r={};KELOMPOK.forEach(([k])=>{const v=ps.map(p=>p.kel[k]).filter(x=>x!=null);r[k]=v.length?v.reduce((x,y)=>x+y)/v.length:0});radar(document.getElementById('cv'),[{v:r,warna:'#1a8a4a'}])};
+  return {dn,ps,rata};
+}
+PAGE.pelatih_kontingen=()=>{
+  const {dn,ps,rata}=dataKont();
+  const filt=`<div class="row"><div><label>Ranting</label><select onchange="ranting=this.value;render()">${D.rantings.map(r=>`<option ${r===ranting?'selected':''}>${esc(r)}</option>`).join('')}</select></div><div>${pilihSesi()}</div></div><div style="height:16px"></div>`;
+  if(!dn.length)return `<h2>Kontingen: ${esc(ranting)}</h2>${filt}<p>Belum ada data tes pada ranting dan sesi ini.</p>`;
+  const urut=KELOMPOK.map(([k,n])=>({k,n,s:rata[k]})).filter(x=>x.s!=null).sort((x,y)=>x.s-y.s);
+  const lemah=urut[0],jml=dn.filter((a,i)=>(ps[i].kel[lemah.k]||9)<3).length;
+  const tbl=dn.map((a,i)=>({a,p:ps[i]})).sort((x,y)=>(y.p.akhir||0)-(x.p.akhir||0));
+  const kg=(D.gemK||{})[ranting+'|'+sid];
+  return `<h2>Kontingen: ${esc(ranting)} (${dn.length} atlet)</h2>${filt}
+  <div class="grid2"><div class="box" style="margin:0"><canvas id="cv"></canvas><p style="text-align:center;margin:6px 0 0">Radar rata-rata kontingen</p></div>
+  <div><h3>Peringkat nilai akhir</h3><table><tr><th>#</th><th>Nama</th><th>Nilai</th><th>Predikat</th></tr>${tbl.map((r,i)=>`<tr><td>${i+1}</td><td class="kiri">${esc(r.a.nama)}</td><td>${dec(r.p.akhir)}</td><td>${huruf(r.p.akhir)}</td></tr>`).join('')}</table>
+  <div class="box abu" style="margin-top:18px">Kelompok terlemah:<br>${lemah.n.toLowerCase()} (${dec(lemah.s)})</div></div></div>
+  <div class="box"><h3>Saran Otomatis kontingen (hanya halaman pelatih)</h3><ul class="s">
+  <li>${lemah.n} terlemah: ${jml} dari ${dn.length} atlet di bawah Cukup.</li>
+  <li>Program latihan bersama: ${BANK[lemah.k].join('; ')}.</li>
+  <li>Hentikan latihan bila nyeri.</li></ul>
+  <div class="row"><div><label>Kunci API Gemini (diisi manual)</label><input type="password" autocomplete="off" placeholder="Tempel kunci di sini" value="${esc(KUNCI_AI)}" oninput="KUNCI_AI=this.value"></div><div><label>Model</label><input value="${esc(MODEL_AI)}" oninput="MODEL_AI=this.value"></div></div>
+  <button class="btn" onclick="gemKont()">Saran Gemini</button> <span class="it">Draf Gemini untuk kontingen, ditinjau pelatih.</span>
+  <div id="gOut">${kg?`<div class="draf"><b>Draf Gemini kontingen</b> <span class="k">model ${esc(kg.model)}, ${esc(kg.waktu)}</span>\n${esc(kg.teks)}</div>`:''}</div></div>`;
+};
+AFTER.pelatih_kontingen=()=>{const {rata}=dataKont();if(document.getElementById('cv'))radar(document.getElementById('cv'),rata)};
+async function gemKont(){
+  const {dn,rata}=dataKont(),el=document.getElementById('gOut');
+  const data=KELOMPOK.map(([k,n])=>n+': '+dec(rata[k])).join('; ');
+  const prompt=`Kamu pelatih pencak silat. Sebuah kelompok latihan berisi ${dn.length} atlet. Rata-rata nilai biomotorik skala 1-5: ${data}. Tulis dalam bahasa Indonesia sederhana: ringkasan kondisi kelompok (2 kalimat), lalu program latihan bersama 4 minggu yang aman (maksimal 5 butir) dan catatan keselamatan singkat. Jangan beri nasihat medis.`;
+  const t=await panggil(prompt,el);if(!t)return;
+  D.gemK=D.gemK||{};D.gemK[ranting+'|'+sid]={teks:t,model:MODEL_AI.trim(),waktu:new Date().toLocaleString('id-ID')};
+  simpan();render();
+}
+
+// ============ Catatan ============
+PAGE.pelatih_catatan=()=>{const a=aA();return `<h2>Catatan Pelatih</h2>${pilihAtlet()}
+ <label>Catatan untuk ${esc(a.nama)} (dilihat atlet di halaman "Catatan pelatih")</label><textarea id="cat">${esc(a.catatan||'')}</textarea>
+ <button class="btn" onclick="aA().catatan=document.getElementById('cat').value;simpan();msg(this,'Catatan tersimpan.')">Simpan catatan</button>`};
+
+// ============ Atlet ============
+PAGE.atlet_ringkasan=()=>{
+  const a=aA(),p=profil(a,sid),s=D.sesi.find(x=>x.id===sid);
+  return `<h2>Ringkasan</h2><div class="box"><h3>${esc(a.nama)}</h3><p>${a.jk==='L'?'Laki-laki':'Perempuan'}, ${umurDari(a.lahir)} tahun, ranting ${esc(a.ranting)}.</p>
+  <p>Sesi tes terakhir: ${s?esc(s.nama):'-'}. Nilai akhir: <b>${dec2(p.akhir)}</b>, predikat <b>${huruf(p.akhir)}</b>.</p></div>
+  <p class="k">Pilih menu "Hasil dan radar" untuk melihat radar dan saran latihan.</p>`};
+PAGE.atlet_hasil=()=>{const a=aA();return `<h2>Hasil Tes dan Radar Biomotorik</h2>${pilihSesi()}<div style="height:16px"></div>${blokHasil(a,false)}`};
+AFTER.atlet_hasil=()=>radar(document.getElementById('cv'),profil(aA(),sid).kel);
+PAGE.atlet_catatan=()=>{const a=aA();return `<h2>Catatan Pelatih</h2><div class="box">${a.catatan?esc(a.catatan).replace(/\n/g,'<br>'):'<span class="it">Belum ada catatan dari pelatih.</span>'}</div>`};
+PAGE.atlet_biodata=()=>{const a=aA();return `<h2>Biodata</h2><table style="max-width:520px"><tr><th>Nama</th><td class="kiri">${esc(a.nama)}</td></tr><tr><th>Jenis kelamin</th><td class="kiri">${a.jk==='L'?'Laki-laki':'Perempuan'}</td></tr><tr><th>Tanggal lahir</th><td class="kiri">${esc(a.lahir)} (${umurDari(a.lahir)} tahun)</td></tr><tr><th>Ranting</th><td class="kiri">${esc(a.ranting)}</td></tr></table>`};
 
 render();
 </script>
